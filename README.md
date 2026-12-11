@@ -40,3 +40,13 @@ python reiseplaner.py
 - [ ] Budget prüfen
 - [ ] Buchung speichern und anzeigen
 - [ ] Umsteigeverbindung
+
+## Git
+
+```bash
+git pull                     # neuesten Stand vom Partner holen
+git status                   # anzeigen, was geändert wurde
+git add .                    # alle Änderungen hinzufügen
+git commit -m "Beschreibung" # Stand mit kurzer Beschreibung speichern
+git push                     # hochladen
+```
