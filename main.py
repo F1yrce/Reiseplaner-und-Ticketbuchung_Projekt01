@@ -1,6 +1,15 @@
 from daten import ROUTEN
+from eingabe import ja_nein_frage, ort_waehlen, zahl_eingeben
+from preis import budget_pruefen, preis_berechnen, rabatt_anwenden, rabatt_berechnen
 
 buchungen = []
+orte = []
+for route in ROUTEN:
+    if route["von"] not in orte:
+        orte.append(route["von"])
+    if route["nach"] not in orte:
+        orte.append(route["nach"])
+
 
 while True:
     print("\n=== Reiseplaner ===")
@@ -12,7 +21,13 @@ while True:
     wahl = input("Auswahl: ")
 
     if wahl == "1":
-        print("kommt noch")
+        start = ort_waehlen("Von wo fliegst du? ", orte)
+        ziel = ort_waehlen("Wohin willst du? ", orte)
+        rueckflug = ja_nein_frage("Mit Rückflug? (j/n) ")
+        personen = int(zahl_eingeben("Wie viele Personen? ", 1, 9))
+        alter = zahl_eingeben("Wie alt bist du?", 0, 120)
+        budget = zahl_eingeben("Dein Budget ins CHF? ", 1, 100000)
+        print(start, ziel, rueckflug, personen, alter, budget)
     elif wahl == "2":
         for route in ROUTEN:
             print(f"{route['von']} -> {route['nach']}({route['km']} km)")
