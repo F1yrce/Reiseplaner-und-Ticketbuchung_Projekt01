@@ -1,0 +1,24 @@
+from daten import ROUTEN
+
+buchungen = []
+
+while True:
+    print("\n=== Reiseplaner ===")
+    print("1 Reise planen")
+    print("2 Routen anzeigen")
+    print("3 Meine Buchungen")
+    print("4 Beenden")
+
+    wahl = input("Auswahl: ")
+
+    if wahl == "1":
+        print("kommt noch")
+    elif wahl == "2":
+        print("kommt noch")
+    elif wahl == "3":
+        print("kommt noch")
+    elif wahl == "4":
+        print("Auf Wiedersehen!")
+        break
+    else:
+        print("Ungültige Eingabe, bitte 1 bis 4 wählen")
