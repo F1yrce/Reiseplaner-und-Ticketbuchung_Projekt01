@@ -8,6 +8,21 @@ Schulprojekt, Komplexitätsstufe 6.
 - Noah: <Zuständigkeit, noch zu setzen>
 - Lukas: <Zuständigkeit, noch zu setzen>
 
+## Team
+- Lukas: preis.py, suche.py
+- Noah: eingabe.py, main.py
+- Zusammen: daten.py
+
+## Starten
+python main.py
+
+## Dateien
+- `main.py`: Hauptprogramm mit Menü
+- `daten.py`: Flugrouten, Preis pro km, Buchungen
+- `eingabe.py`: Eingaben mit Kontrolle
+- `preis.py`: Preis, Rabatt, Budget
+- `suche.py`: Flugsuche (direkt und mit Umsteigen)
+
 ## Voraussetzungen
 - Python 3.x
 - VS Code mit der Python-Extension
