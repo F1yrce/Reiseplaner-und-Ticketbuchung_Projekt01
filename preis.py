@@ -9,6 +9,7 @@ def preis_berechnen(strecke, rueckflug, personen):
 
     return preis
 
+
 def rabatt_berechnen(alter, personen):
     if personen >= 4:
         return 15
@@ -19,3 +20,7 @@ def rabatt_berechnen(alter, personen):
             return 10
         else:
             return 0
+
+def rabatt_anwenden(preis, rabatt_prozent):
+    preis = preis - preis * rabatt_prozent / 100
+    return preis
