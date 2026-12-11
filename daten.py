@@ -1,6 +1,4 @@
-PREIS_PRO_KM = 0.15  # Preis in CHF.
-
-# Preis pro Kilometer in CHF (fest, wird nicht vom Benutzer eingegeben)
+# Preis pro Kilometer in CHF
 PREIS_PRO_KM = 0.15
 
 # Alle Flugrouten (selbst erfunden). Jede Route ist ein Dictionary.
