@@ -3,6 +3,8 @@ from eingabe import ja_nein_frage, ort_waehlen, zahl_eingeben
 from preis import budget_pruefen, preis_berechnen, rabatt_anwenden, rabatt_berechnen
 
 buchungen = []
+
+# Liste aller Orte aus den Routen erstellen(ohne doppelte)
 orte = []
 for route in ROUTEN:
     if route["von"] not in orte:
@@ -11,6 +13,7 @@ for route in ROUTEN:
         orte.append(route["nach"])
 
 
+# Hauptmenü: läuft, bis der Benutzer 4 wählt
 while True:
     print("\n=== Reiseplaner ===")
     print("1 Reise planen")
@@ -28,7 +31,7 @@ while True:
             ziel = ort_waehlen("Wohin willst du? ", orte)
         rueckflug = ja_nein_frage("Mit Rückflug? (j/n) ")
         personen = int(zahl_eingeben("Wie viele Personen? ", 1, 9))
-        alter = zahl_eingeben("Wie alt bist du?", 0, 120)
+        alter = zahl_eingeben("Wie alt bist du? ", 0, 120)
         budget = zahl_eingeben("Dein Budget in CHF? ", 1, 100000)
         print(start, ziel, rueckflug, personen, alter, budget)
     elif wahl == "2":

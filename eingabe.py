@@ -1,3 +1,9 @@
+# Fragt so lange nach einer Zahl, bis sie gültig ist.
+# Buchstaben werden mit try/except abgefangen,
+# zu kleine oder zu grosse Zahlen mit if.
+# Gibt die gültige Zahl zurück.
+
+
 def zahl_eingeben(text, minimum, maximum):
     while True:
         try:
@@ -10,6 +16,10 @@ def zahl_eingeben(text, minimum, maximum):
             print("Bitte eine Zahl eingeben")
 
 
+# Fragt so lange nach einem Ort, bis er in der Liste "orte" vorkommt.
+# Gibt den Ort zurück.
+
+
 def ort_waehlen(text, orte):
     while True:
         ort = input(text)
@@ -17,6 +27,10 @@ def ort_waehlen(text, orte):
             return ort
         else:
             print("Diesen Ort gibt es nicht. Bitte nochmals eingeben")
+
+
+# Fragt so lange, bis j oder n eingegeben wird.
+# Gibt True bei j und False bei n zurück.
 
 
 def ja_nein_frage(text):
