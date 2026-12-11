@@ -17,3 +17,17 @@ def ort_waehlen(text, orte):
             return ort
         else:
             print("Diesen Ort gibt es nicht. Bitte nochmals eingeben")
+
+
+def ja_nein_frage(text):
+    while True:
+        antwort = input(text)
+        if antwort == "j":
+            return True
+        elif antwort == "n":
+            return False
+        else:
+            print("Bitte j oder n eingeben")
+
+
+print(ja_nein_frage("Mit Rückflug? (j/n)"))
