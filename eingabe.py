@@ -1,13 +1,15 @@
 # Fragt so lange nach einer Zahl, bis sie gültig ist.
 # Buchstaben werden mit try/except abgefangen,
 # zu kleine oder zu grosse Zahlen mit if.
+# Mit x kann man abbrechen, dann wird "x" zurückgegeben.
 # Gibt die gültige Zahl zurück.
-
-
 def zahl_eingeben(text, minimum, maximum):
     while True:
+        eingabe = input(text)
+        if eingabe == "x":
+            return "x"
         try:
-            zahl = float(input(text))
+            zahl = float(eingabe)
             if zahl >= minimum and zahl <= maximum:
                 return zahl
             else:
@@ -32,12 +34,13 @@ def ort_waehlen(text, orte):
 
 # Fragt so lange, bis j oder n eingegeben wird.
 # Gibt True bei j und False bei n zurück.
-
-
+# Mit x kann man abbrechen, dann wird "x" zurückgegeben.
 def ja_nein_frage(text):
     while True:
         antwort = input(text)
-        if antwort == "j":
+        if antwort == "x":
+            return "x"
+        elif antwort == "j":
             return True
         elif antwort == "n":
             return False

@@ -1,6 +1,7 @@
 from daten import ROUTEN
 from eingabe import ja_nein_frage, ort_waehlen, zahl_eingeben
 from preis import budget_pruefen, preis_berechnen, rabatt_anwenden, rabatt_berechnen
+from suche import fluege_suchen
 
 buchungen = []
 
@@ -37,10 +38,31 @@ while True:
         if ziel == "x":
             print("Abgebrochen")
             continue
-        rueckflug = ja_nein_frage("Mit Rückflug? (j/n) ")
-        personen = int(zahl_eingeben("Wie viele Personen? ", 1, 9))
-        alter = zahl_eingeben("Wie alt bist du? ", 0, 120)
-        budget = zahl_eingeben("Dein Budget in CHF? ", 1, 100000)
+        # Flug suchen, wenn keiner gefunden wird zurück zum Menü
+        fluege = fluege_suchen(ROUTEN, start, ziel)
+        if len(fluege) == 0:
+            print("Leider gibt es keinen Flug für diese Strecke.")
+            continue
+        flug = fluege[0]
+        print(f"Flug gefunden: {flug['von']} -> {flug['nach']} ({flug['km']} km)")
+        # Weitere Angaben, bei x jeweils zurück zum Menü
+        rueckflug = ja_nein_frage("Mit Rückflug? (j/n, x = abbrechen) ")
+        if rueckflug == "x":
+            print("Abgebrochen")
+            continue
+        personen = zahl_eingeben("Wie viele Personen? (x = abbrechen) ", 1, 9)
+        if personen == "x":
+            print("Abgebrochen")
+            continue
+        personen = int(personen)
+        alter = zahl_eingeben("Wie alt bist du? (x = abbrechen) ", 0, 120)
+        if alter == "x":
+            print("Abgebrochen")
+            continue
+        budget = zahl_eingeben("Dein Budget in CHF? (x = abbrechen) ", 1, 100000)
+        if budget == "x":
+            print("Abgebrochen")
+            continue
         print(start, ziel, rueckflug, personen, alter, budget)
     elif wahl == "2":
         for route in ROUTEN:
