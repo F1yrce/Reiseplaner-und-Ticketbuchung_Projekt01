@@ -24,11 +24,19 @@ while True:
     wahl = input("Auswahl: ")
 
     if wahl == "1":
-        start = ort_waehlen("Von wo fliegst du? ", orte)
-        ziel = ort_waehlen("Wohin willst du? ", orte)
+        # Start wählen, mit x zurück zum Menü
+        start = ort_waehlen("Von wo fliegst du? (x = abbrechen) ", orte)
+        if start == "x":
+            print("Abgebrochen")
+            continue
+        # Ziel wählen, darf nicht gleich wie Start sein
+        ziel = ort_waehlen("Wohin willst du? (x = abbrechen) ", orte)
         while ziel == start:
             print("Start und Ziel dürfen nicht gleich sein.")
-            ziel = ort_waehlen("Wohin willst du? ", orte)
+            ziel = ort_waehlen("Wohin willst du? (x = abbrechen) ", orte)
+        if ziel == "x":
+            print("Abgebrochen")
+            continue
         rueckflug = ja_nein_frage("Mit Rückflug? (j/n) ")
         personen = int(zahl_eingeben("Wie viele Personen? ", 1, 9))
         alter = zahl_eingeben("Wie alt bist du? ", 0, 120)

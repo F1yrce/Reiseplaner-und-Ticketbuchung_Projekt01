@@ -17,13 +17,14 @@ def zahl_eingeben(text, minimum, maximum):
 
 
 # Fragt so lange nach einem Ort, bis er in der Liste "orte" vorkommt.
+# Mit x kann man abbrechen, dann wird "x" zurückgegeben.
 # Gibt den Ort zurück.
-
-
 def ort_waehlen(text, orte):
     while True:
         ort = input(text)
-        if ort in orte:
+        if ort == "x":
+            return "x"
+        elif ort in orte:
             return ort
         else:
             print("Diesen Ort gibt es nicht. Bitte nochmals eingeben")
