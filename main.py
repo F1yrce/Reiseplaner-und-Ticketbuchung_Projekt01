@@ -17,7 +17,11 @@ while True:
         for route in ROUTEN:
             print(f"{route['von']} -> {route['nach']}({route['km']} km)")
     elif wahl == "3":
-        print("kommt noch")
+        if len(buchungen) == 0:
+            print("Noch keine Buchungen")
+        else:
+            for buchung in buchungen:
+                print(f"{buchung['von']} -> {buchung['nach']}: {buchung['preis']} CHF")
     elif wahl == "4":
         print("Auf Wiedersehen!")
         break
