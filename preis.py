@@ -24,3 +24,9 @@ def rabatt_berechnen(alter, personen):
 def rabatt_anwenden(preis, rabatt_prozent):
     preis = preis - preis * rabatt_prozent / 100
     return preis
+
+def budget_pruefen(preis, budget):
+    if preis <= budget:
+        return True
+    else:
+        return False
