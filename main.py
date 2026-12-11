@@ -23,10 +23,13 @@ while True:
     if wahl == "1":
         start = ort_waehlen("Von wo fliegst du? ", orte)
         ziel = ort_waehlen("Wohin willst du? ", orte)
+        while ziel == start:
+            print("Start und Ziel dürfen nicht gleich sein.")
+            ziel = ort_waehlen("Wohin willst du? ", orte)
         rueckflug = ja_nein_frage("Mit Rückflug? (j/n) ")
         personen = int(zahl_eingeben("Wie viele Personen? ", 1, 9))
         alter = zahl_eingeben("Wie alt bist du?", 0, 120)
-        budget = zahl_eingeben("Dein Budget ins CHF? ", 1, 100000)
+        budget = zahl_eingeben("Dein Budget in CHF? ", 1, 100000)
         print(start, ziel, rueckflug, personen, alter, budget)
     elif wahl == "2":
         for route in ROUTEN:
