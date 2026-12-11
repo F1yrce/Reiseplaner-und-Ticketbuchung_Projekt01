@@ -14,7 +14,8 @@ while True:
     if wahl == "1":
         print("kommt noch")
     elif wahl == "2":
-        print("kommt noch")
+        for route in ROUTEN:
+            print(f"{route['von']} -> {route['nach']}({route['km']} km)")
     elif wahl == "3":
         print("kommt noch")
     elif wahl == "4":
