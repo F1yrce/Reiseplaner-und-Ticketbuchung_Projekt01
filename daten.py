@@ -1,0 +1,3 @@
+PREIS_PRO_KM = 0.15  # Preis in CHF.
+
+ROUTEN = [{"von:": "Zürich", "nach:": "Paris", "km:": 485}, {"von:": "Zürich", "nach:": "Los Angeles", "km:": 9534 }, {"von:": "Zürich", "nach:": "Frankfurt", "km:":305 }, {"von:": "Zürich", "nach:": "Nairobi", "km:": 6066 }, {"von:": "Zürich", "nach:": "Kapstadt", "km:": 9093 }, {"von:": "Zürich", "nach:": "New York", "km:": 6325 }, {"von:": "Zürich", "nach:": "Sydney", "km:": 16568 }, {"von:": "Zürich", "nach:": "Honolulu", "km:": 12258}, {"von:": "Zürich", "nach:": "Rio De Janeiro", "km:": 9340 }, {"von:": "Zürich", "nach:": "Dubai", "km:": 4761 }, {"von:": "Zürich", "nach:": "", "km:": } ]
