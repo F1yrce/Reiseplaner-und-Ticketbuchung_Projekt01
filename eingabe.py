@@ -28,6 +28,3 @@ def ja_nein_frage(text):
             return False
         else:
             print("Bitte j oder n eingeben")
-
-
-print(ja_nein_frage("Mit Rückflug? (j/n)"))
