@@ -10,7 +10,7 @@ def zahl_eingeben(text, minimum, maximum):
             return "x"
         try:
             zahl = float(eingabe)
-            if zahl >= minimum and zahl <= maximum:
+            if minimum <= zahl <= maximum:
                 return zahl
             else:
                 print(f"Die Zahl muss zwischen {minimum} und {maximum} sein")

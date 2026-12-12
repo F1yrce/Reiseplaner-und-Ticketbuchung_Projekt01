@@ -28,7 +28,4 @@ def rabatt_anwenden(preis, rabatt_prozent):
 
 
 def budget_pruefen(preis, budget):
-    if preis <= budget:
-        return True
-    else:
-        return False
+    return preis <= budget

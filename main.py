@@ -8,10 +8,9 @@ buchungen = []
 # Liste aller Orte aus den Routen erstellen(ohne doppelte)
 orte = []
 for route in ROUTEN:
-    if route["von"] not in orte:
-        orte.append(route["von"])
-    if route["nach"] not in orte:
-        orte.append(route["nach"])
+    for ort in [route["von"], route["nach"]]:
+        if ort not in orte:
+            orte.append(ort)
 
 
 # Hauptmenü: läuft, bis der Benutzer 4 wählt
