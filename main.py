@@ -63,7 +63,17 @@ while True:
         if budget == "x":
             print("Abgebrochen")
             continue
-        print(start, ziel, rueckflug, personen, alter, budget)
+        # Preis berechnen und Rabatt abziehen
+        preis = preis_berechnen(flug["km"], rueckflug, personen)
+        rabatt = rabatt_berechnen(alter, personen)
+        preis = round(rabatt_anwenden(preis, rabatt), 2)
+        print(f"Preis: {preis} CHF (Rabatt: {rabatt} %)")
+
+        # Budget prüfen
+        if budget_pruefen(preis, budget):
+            print("Passt in dein Budget.")
+        else:
+            print(f"Zu teuer, dir fehlen {round(preis - budget, 2)} CHF.")
     elif wahl == "2":
         for route in ROUTEN:
             print(f"{route['von']} -> {route['nach']}({route['km']} km)")
