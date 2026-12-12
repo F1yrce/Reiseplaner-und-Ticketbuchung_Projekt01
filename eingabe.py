@@ -19,15 +19,23 @@ def zahl_eingeben(text, minimum, maximum):
 
 
 # Fragt so lange nach einem Ort, bis er in der Liste "orte" vorkommt.
+# Bei zuerich oder ZÜRICH wird der richtige Ort vorgeschlagen.
 # Mit x kann man abbrechen, dann wird "x" zurückgegeben.
 # Gibt den Ort zurück.
 def ort_waehlen(text, orte):
     while True:
         ort = input(text)
+        vorschlag = ort.lower().replace("ue", "ü").title()
         if ort == "x":
             return "x"
         elif ort in orte:
             return ort
+        elif vorschlag in orte:
+            antwort = ja_nein_frage(f"Meintest du {vorschlag}? (j/n, x = abbrechen) ")
+            if antwort == "x":
+                return "x"
+            elif antwort:
+                return vorschlag
         else:
             print("Diesen Ort gibt es nicht. Bitte nochmals eingeben")
 
