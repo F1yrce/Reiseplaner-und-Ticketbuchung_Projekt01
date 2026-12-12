@@ -74,6 +74,15 @@ while True:
             print("Passt in dein Budget.")
         else:
             print(f"Zu teuer, dir fehlen {round(preis - budget, 2)} CHF.")
+            continue
+
+        # Buchung in Buchungen speichern
+        buchen = ja_nein_frage("Jetzt buchen? (j/n, x = abbrechen) ")
+        if buchen == "x" or not buchen:
+            print("Nicht gebucht")
+        else:
+            buchungen.append({"von": start, "nach": ziel, "preis": preis})
+            print("Gebucht!")
     elif wahl == "2":
         for route in ROUTEN:
             print(f"{route['von']} -> {route['nach']}({route['km']} km)")
