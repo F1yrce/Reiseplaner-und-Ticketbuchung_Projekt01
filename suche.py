@@ -1,5 +1,3 @@
-from daten import ROUTEN
-
 
 def fluege_suchen(routen, start, ziel):
     gefundene_fluege = []
