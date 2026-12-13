@@ -10,6 +10,7 @@ def fluege_suchen(routen, start, ziel):
 
     return gefundene_fluege
 
+
 def umsteigen_suchen(routen, start, ziel):
     gefundene_fluege = []
 
@@ -19,14 +20,13 @@ def umsteigen_suchen(routen, start, ziel):
                 if flug2["von"] == flug1["nach"] and flug2["nach"] == ziel:
                     gesamt_km = flug1["km"] + flug2["km"]
 
-                    gefundene_fluege.append({
-                        "von": start,
-                        "umstieg": flug1["nach"],
-                        "nach": ziel,
-                        "km": gesamt_km
-                    })
+                    gefundene_fluege.append(
+                        {
+                            "von": start,
+                            "umstieg": flug1["nach"],
+                            "nach": ziel,
+                            "km": gesamt_km,
+                        }
+                    )
 
     return gefundene_fluege
-
-print(umsteigen_suchen(ROUTEN, "Zürich", "Sydney"))
-print(umsteigen_suchen(ROUTEN, "Zürich", "Bali"))
