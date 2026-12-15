@@ -1,7 +1,7 @@
 from daten import ROUTEN
 from eingabe import ja_nein_frage, ort_waehlen, zahl_eingeben
 from preis import budget_pruefen, preis_berechnen, rabatt_anwenden, rabatt_berechnen
-from suche import fluege_suchen
+from suche import fluege_suchen, umsteigen_suchen
 
 buchungen = []
 
@@ -37,13 +37,20 @@ while True:
         if ziel == "x":
             print("Abgebrochen")
             continue
-        # Flug suchen, wenn keiner gefunden wird zurück zum Menü
+        # Flug suchen: zuerst direkt, sonst mit Umsteigen
         fluege = fluege_suchen(ROUTEN, start, ziel)
-        if len(fluege) == 0:
-            print("Leider gibt es keinen Flug für diese Strecke.")
-            continue
-        flug = fluege[0]
-        print(f"Flug gefunden: {flug['von']} -> {flug['nach']} ({flug['km']} km)")
+        if len(fluege) > 0:
+            flug = fluege[0]
+            print(f"Direktflug: {flug['von']} -> {flug['nach']} ({flug['km']} km)")
+        else:
+            verbindungen = umsteigen_suchen(ROUTEN, start, ziel)
+            if len(verbindungen) == 0:
+                print("Leider gibt es keinen Flug für diese Strecke.")
+                continue
+            flug = verbindungen[0]
+            print(
+                f"Mit Umsteigen: {flug['von']} -> {flug['umstieg']} -> {flug['nach']} ({flug['km']} km)"
+            )
         # Weitere Angaben, bei x jeweils zurück zum Menü
         rueckflug = ja_nein_frage("Mit Rückflug? (j/n, x = abbrechen) ")
         if rueckflug == "x":
