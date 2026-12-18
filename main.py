@@ -15,11 +15,14 @@ for route in ROUTEN:
 
 # Hauptmenü: läuft, bis der Benutzer 4 wählt
 while True:
-    print("\n=== Reiseplaner ===")
-    print("1 Reise planen")
-    print("2 Routen anzeigen")
-    print("3 Meine Buchungen")
-    print("4 Beenden")
+    print("\n================================")
+    print(f"|{'REISEPLANER'.center(30)}|")
+    print("================================")
+    print("  1: Reise planen")
+    print("  2: Routen anzeigen")
+    print("  3: Meine Buchungen")
+    print("  4: Beenden")
+    print("--------------------------------")
 
     wahl = input("Auswahl: ")
 
@@ -29,7 +32,7 @@ while True:
         if start == "x":
             print("Abgebrochen")
             continue
-        # Ziel wählen, darf nicht gleich wie Start sein
+
         ziel = ort_waehlen("Wohin willst du? (x = abbrechen) ", orte)
         while ziel == start:
             print("Start und Ziel dürfen nicht gleich sein.")
@@ -37,7 +40,7 @@ while True:
         if ziel == "x":
             print("Abgebrochen")
             continue
-        # Flug suchen: zuerst direkt, sonst mit Umsteigen
+
         fluege = fluege_suchen(ROUTEN, start, ziel)
         if len(fluege) > 0:
             flug = fluege[0]
@@ -51,7 +54,7 @@ while True:
             print(
                 f"Mit Umsteigen: {flug['von']} -> {flug['umstieg']} -> {flug['nach']} ({flug['km']} km)"
             )
-        # Weitere Angaben, bei x jeweils zurück zum Menü
+
         rueckflug = ja_nein_frage("Mit Rückflug? (j/n, x = abbrechen) ")
         if rueckflug == "x":
             print("Abgebrochen")
