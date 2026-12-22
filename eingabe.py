@@ -3,19 +3,34 @@
 # zu kleine oder zu grosse Zahlen mit if.
 # Mit x kann man abbrechen, dann wird "x" zurückgegeben.
 # Gibt die gültige Zahl zurück.
-def zahl_eingeben(text, minimum, maximum):
+def zahl_eingeben(text, minimum, maximum, geldbetrag=False):
     while True:
-        eingabe = input(text)
+        eingabe = input(text).strip().lower()
+
         if eingabe == "x":
             return "x"
+
         try:
-            zahl = float(eingabe)
-            if minimum <= zahl <= maximum:
-                return zahl
+            if geldbetrag:
+                zahl = float(eingabe.replace(",", "."))
+
+                if zahl != round(zahl, 2):
+                    print("Bitte maximal zwei Nachkommastellen eingeben.")
+                    continue
             else:
-                print(f"Die Zahl muss zwischen {minimum} und {maximum} sein")
+                zahl = int(eingabe)
+
         except ValueError:
-            print("Bitte eine Zahl eingeben")
+            if geldbetrag:
+                print("Bitte einen gültigen Betrag eingeben.")
+            else:
+                print("Bitte eine ganze Zahl eingeben.")
+            continue
+
+        if minimum <= zahl <= maximum:
+            return zahl
+        else:
+            print(f"Die Zahl muss zwischen {minimum} und {maximum} sein.")
 
 
 # Fragt so lange nach einem Ort, bis er in der Liste "orte" vorkommt.

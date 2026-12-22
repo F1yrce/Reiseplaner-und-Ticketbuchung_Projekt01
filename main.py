@@ -62,12 +62,11 @@ while True:
         if personen == "x":
             print("Abgebrochen")
             continue
-        personen = int(personen)
         alter = zahl_eingeben("Wie alt bist du? (x = abbrechen) ", 0, 120)
         if alter == "x":
             print("Abgebrochen")
             continue
-        budget = zahl_eingeben("Dein Budget in CHF? (x = abbrechen) ", 1, 100000)
+        budget = zahl_eingeben("Dein Budget in CHF? (x = abbrechen) ", 1, 100000, geldbetrag=True)
         if budget == "x":
             print("Abgebrochen")
             continue
