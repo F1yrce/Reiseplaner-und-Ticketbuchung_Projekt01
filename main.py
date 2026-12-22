@@ -1,7 +1,7 @@
 from daten import ROUTEN
 from eingabe import ja_nein_frage, ort_waehlen, zahl_eingeben
 from preis import budget_pruefen, preis_berechnen, rabatt_anwenden, rabatt_berechnen
-from suche import fluege_suchen, umsteigen_suchen
+from suche import guenstigsten_flug_suchen
 
 buchungen = []
 
@@ -41,19 +41,18 @@ while True:
             print("Abgebrochen")
             continue
 
-        fluege = fluege_suchen(ROUTEN, start, ziel)
-        if len(fluege) > 0:
-            flug = fluege[0]
-            print(f"Direktflug: {flug['von']} -> {flug['nach']} ({flug['km']} km)")
-        else:
-            verbindungen = umsteigen_suchen(ROUTEN, start, ziel)
-            if len(verbindungen) == 0:
-                print("Leider gibt es keinen Flug für diese Strecke.")
-                continue
-            flug = verbindungen[0]
+        flug = guenstigsten_flug_suchen(ROUTEN, start, ziel)
+
+        if flug is None:
+            print("Leider gibt es keinen Flug für diese Strecke.")
+            continue
+
+        if "umstieg" in flug:
             print(
                 f"Mit Umsteigen: {flug['von']} -> {flug['umstieg']} -> {flug['nach']} ({flug['km']} km)"
             )
+        else:
+            print(f"Direktflug: {flug['von']} -> {flug['nach']} ({flug['km']} km)")
 
         rueckflug = ja_nein_frage("Mit Rückflug? (j/n, x = abbrechen) ")
         if rueckflug == "x":
@@ -68,7 +67,7 @@ while True:
         if alter == "x":
             print("Abgebrochen")
             continue
-        budget = zahl_eingeben("Dein Budget in CHF? (x = abbrechen) ", 1, 1000000)
+        budget = zahl_eingeben("Dein Budget in CHF? (x = abbrechen) ", 1, 100000)
         if budget == "x":
             print("Abgebrochen")
             continue
@@ -93,23 +92,14 @@ while True:
             buchungen.append({"von": start, "nach": ziel, "preis": preis})
             print("Gebucht!")
     elif wahl == "2":
-        print("\n============== VERFÜGBARE ROUTEN ==============")
-        print(f"  {'Start':<13}    {'Ziel':<20} {'Distanz':>7}")
-        print("  " + "-" * 45)
         for route in ROUTEN:
-            print(f"  {route['von']:<13} -> {route['nach']:<20} {route['km']:>4} km")
-        print("===============================================")
-
+            print(f"{route['von']} -> {route['nach']}({route['km']} km)")
     elif wahl == "3":
-        print("\n=========== MEINE BUCHUNGEN ===========")
         if len(buchungen) == 0:
-            print("  Noch keine Buchungen vorhanden.")
+            print("Noch keine Buchungen")
         else:
             for buchung in buchungen:
-                print(
-                    f"  {buchung['von']:<13} -> {buchung['nach']:<13} {buchung['preis']:>6.2f} CHF"
-                )
-        print("=======================================")
+                print(f"{buchung['von']} -> {buchung['nach']}: {buchung['preis']} CHF")
     elif wahl == "4":
         print("Auf Wiedersehen!")
         break

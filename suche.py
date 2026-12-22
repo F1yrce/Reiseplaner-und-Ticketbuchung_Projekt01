@@ -1,4 +1,3 @@
-
 def fluege_suchen(routen, start, ziel):
     gefundene_fluege = []
 
@@ -28,3 +27,21 @@ def umsteigen_suchen(routen, start, ziel):
                     )
 
     return gefundene_fluege
+
+
+def guenstigsten_flug_suchen(routen, start, ziel):
+    direktfluege = fluege_suchen(routen, start, ziel)
+    umsteigefluege = umsteigen_suchen(routen, start, ziel)
+
+    alle_fluege = direktfluege + umsteigefluege
+
+    if len(alle_fluege) == 0:
+        return None
+
+    guenstigster_flug = alle_fluege[0]
+
+    for flug in alle_fluege:
+        if flug["km"] < guenstigster_flug["km"]:
+            guenstigster_flug = flug
+
+    return guenstigster_flug
