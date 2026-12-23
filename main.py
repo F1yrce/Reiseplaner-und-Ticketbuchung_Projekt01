@@ -66,7 +66,9 @@ while True:
         if alter == "x":
             print("Abgebrochen")
             continue
-        budget = zahl_eingeben("Dein Budget in CHF? (x = abbrechen) ", 1, 100000, geldbetrag=True)
+        budget = zahl_eingeben(
+            "Dein Budget in CHF? (x = abbrechen) ", 1, 100000, geldbetrag=True
+        )
         if budget == "x":
             print("Abgebrochen")
             continue
@@ -91,8 +93,12 @@ while True:
             buchungen.append({"von": start, "nach": ziel, "preis": preis})
             print("Gebucht!")
     elif wahl == "2":
+        print("\n" + " VERFÜGBARE ROUTEN ".center(52, "="))
+        print(f"  {'Start':<17}    {'Ziel':<20} {'Distanz':>8}")
+        print("  " + "-" * 50)
         for route in ROUTEN:
-            print(f"{route['von']} -> {route['nach']}({route['km']} km)")
+            print(f"  {route['von']:<17} -> {route['nach']:<20} {route['km']:>5} km")
+        print("=" * 52)
     elif wahl == "3":
         if len(buchungen) == 0:
             print("Noch keine Buchungen")
