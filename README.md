@@ -51,4 +51,4 @@ Ergebnis: Flug über Singapur, 2493.0 CHF, Gebucht!
 - Buchungen bleiben nur gespeichert, solange das Programm läuft.
 
 ## Einsatz von KI
-Claude und ChatGPT haben uns geholfen. Die meisten Flugrouten und dieses README sind von Claude. Die genaue Liste steht in unserer Dokumentation.
+Claude und ChatGPT haben uns geholfen. Die meisten Flugrouten und sind von Claude ergänzt worden. Die genaue Liste steht in unserer Dokumentation.
