@@ -35,8 +35,6 @@ def zahl_eingeben(text, minimum, maximum, geldbetrag=False):
 
 # Fragt so lange nach einem Ort, bis er in der Liste "orte" vorkommt.
 # Bei zuerich oder ZÜRICH wird der richtige Ort vorgeschlagen.
-# Mit x kann man abbrechen, dann wird "x" zurückgegeben.
-# Gibt den Ort zurück.
 def ort_waehlen(text, orte):
     while True:
         ort = input(text)
